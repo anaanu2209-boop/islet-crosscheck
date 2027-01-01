@@ -21,3 +21,7 @@ Read [HANDOFF.md](HANDOFF.md), [context.json](context.json), [DECISIONS.md](DECI
 This repository is an independent study. Read [README.md](README.md), [HANDOFF.md](HANDOFF.md) and [RESEARCH.md](RESEARCH.md) first. Keep code, data derivatives, tests, research notes and build configuration here. Use project-relative paths. No parent workspace, sibling project, local agent profile or private input may be required for testing or running the application.
 
 Preserve source attribution, negative findings, study limitations and the distinction between pilot observations and confirmatory evidence. Keep raw private material and credentials out of Git and Docker. Update the research record and append dated decisions, checks and open questions to the handoff. Run the documented tests and verify the six pages and map after changes. Obtain owner approval before sharing externally.
+
+## Release checks
+
+After reviewing edits, update any evidence locations and values in context.json from the stored aggregate JSON. Run the tests. Regenerate MANIFEST.sha256 over the reviewed files in sorted Git order, excluding itself. Verify with tools/context.py and test a clean checkout. The checksum catches accidental drift. It does not authenticate the sender. Rebuild the optional brief with Node, Playwright Core 1.60.0 and Chrome using node tools/brief.cjs.
