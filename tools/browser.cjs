@@ -51,6 +51,8 @@ const base='http://127.0.0.1:'+(process.argv[2]||8778);
    await page.waitForSelector('aside:has-text("Glycolysis")');
    assert.equal(page.url(),base+'/islets/poc');
    await page.click('nav a[href="/map"]');
+   await page.waitForURL(base+'/map');
+   await page.locator('a.map').first().waitFor({state:'visible'});
    assert.equal(await page.locator('a.map').count(),6);
    await page.close();
    console.log('Passed routes, width, filters, deep link, downloads, reset and map at',width);
