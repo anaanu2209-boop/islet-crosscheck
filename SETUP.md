@@ -2,11 +2,11 @@
 
 **Which finding would you spend a year trying to replicate?** In this pilot, both glycolysis and oxidative phosphorylation (OXPHOS) clear the same statistical cutoff. Remove one person at a time and only glycolysis clears it every time. Broaden the search and neither clears it. The app lets you see how all three statements can be true.
 
-Open the clone as a Codex project and send **`setup`**. This is a prompt. For a manual launch use the terminal in the clone. Docker does the build and serves the app on this computer. No research downloads, private records, GitHub credentials or cloud tools are required once you have the files. The first image build needs network access for the base image and Python packages.
+For [guided agent setup](#agent-instructions), open the clone locally and send **`setup`** in chat. For a manual launch use the terminal in the clone. Docker does the build and serves the app on this computer. No research downloads, private records, GitHub credentials or cloud tools are required once you have the files. The first image build needs network access for the base image and Python packages.
 
 ### Launch
 
-1. If you need Docker, install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) for your operating system or [Docker Engine and Compose on Linux](https://docs.docker.com/compose/install/). Open Desktop and wait for the engine, or start your local Linux service. Use Linux containers. If Codex is guiding you, reply when ready.
+1. If you need Docker, install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) for your operating system or [Docker Engine and Compose on Linux](https://docs.docker.com/compose/install/). Open Desktop and wait for the engine, or start your local Linux service. Use Linux containers. If an agent is guiding you, reply **Docker is ready** when prompted.
 2. Run `python3 tools/setup.py --check` and then `python3 tools/setup.py`. On Windows use `py -3` for `python3`. The helper uses Python 3.9+ and the standard library. It checks local ownership, builds the service, checks health, runs the in-container tests, checks the eight HTML endpoints and compares six API scenarios against `tools/tour.json`.
 3. Open [the experiment](http://127.0.0.1:8778/islets/poc). Verify again with `python3 tools/setup.py --verify`, stop with `python3 tools/setup.py --stop` and restart with `python3 tools/setup.py`. To run another clone, add `--port 18778` to **each** command and substitute 18778 in the links. Never stop the original to resolve a conflict.
 
@@ -42,3 +42,23 @@ Think of every donor as a book and each cell as a page. Reading more pages tells
 `public/app.js` sends the family option to `server.py`. `lab.run` validates five bounded settings, selects p-values from `data/evidence.json`, runs a fresh step-up adjustment and sends back the table. Exact permutations, 5,000 bootstrap resamples, donor deletions, model checks and gene refits were done offline. See [RESEARCH.md](RESEARCH.md) for the exchangeability assumption, [Squair et al.](https://www.nature.com/articles/s41467-021-25960-2) on biological replication and [Chung & Romano](https://arxiv.org/abs/1304.5939) on permutation limitations.
 
 The next experiment freezes the processing and asks whether a deletion-stable shortlist improves external agreement by ten percentage points while preserving half the yield. A result below that target or an uninformative shortlist cannot justify adopting the rule. Read [the protocol](PROTOCOL.md) before proposing a thesis. These findings are exploratory.
+
+## Agent instructions
+
+Open the folder containing `compose.yaml` as a local project. Send **`setup`** as your entire chat message. Each entry below points to the same [shared instructions](AGENTS.md). This guide supplies the project-specific commands, example results and research interpretation.
+
+| Client | Project file | How it reaches the guide |
+| --- | --- | --- |
+| Codex | [AGENTS.md](AGENTS.md) | Reads the project instructions directly |
+| [Claude Code](https://code.claude.com/docs/en/memory) | [CLAUDE.md](CLAUDE.md) | Imports the shared instructions with `@AGENTS.md` |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | [GEMINI.md](GEMINI.md) | Imports the shared instructions with `@./AGENTS.md` |
+| [Cursor](https://cursor.com/docs/context/rules) | [setup.mdc](.cursor/rules/setup.mdc) | An always-applied project rule recognises the chat request |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | [copilot-instructions.md](.github/copilot-instructions.md) | Repository instructions direct an agent to this guide |
+
+Keep the hidden `.cursor` and `.github` directories when moving the project. Start a fresh session after updating. If automatic instructions are disabled or the shortcut is missed, paste this request.
+
+> Read AGENTS.md and follow SETUP.md for this project. Explain the research, check Docker, start and test the app, then give me the local URL and walk me through the examples.
+
+If asked to install or start Docker, do so on the computer that will run the app and reply **Docker is ready** in the same chat. A remote session's loopback address belongs to that remote environment. For a local launch without agent access, follow the [manual quick start](README.md#manual-quick-start).
+
+To review this study without launching the app, send **`resume`**. The instructions in [AGENTS.md](AGENTS.md) cover the integrity checks and current research handoff.
