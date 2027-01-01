@@ -18,6 +18,12 @@ Use SETUP.md as the single project walkthrough. If several instruction files poi
 
 Read [HANDOFF.md](HANDOFF.md), [context.json](context.json), [DECISIONS.md](DECISIONS.md) and the linked research. Run `python3 tools/context.py` and `python3 -B -m unittest -v`. If hashes differ, review changes against Git and flag stale claims before relying on a snapshot. Report confirmed observations separately from proposals, state the missing evidence and continue within the user's requested scope. The transcript is unnecessary. A prompt of `resume` alone does not authorise sending or publishing anything.
 
+## Optional model and effort routing
+
+On the standalone message `router on`, read [ai-task-orchestrator](.agents/skills/ai-task-orchestrator/SKILL.md) and its linked protocol. Enable it only for this chat and acknowledge briefly. For each distinct task while enabled, classify the request, check supported pairs, show the recommended model and effort with a short reason, then continue. On `router off` stop applying the protocol. An explicit one-task invocation of `$ai-task-orchestrator` lasts only for that task.
+
+Distinguish proposed settings from any confirmed change. Keep `setup` and other project walkthroughs intact. Explain the [separate CLI run](README.md#choose-a-model-and-effort-for-each-task) when the user wants to apply a choice and the client cannot switch. Never automatically re-submit a task to the launcher.
+
 ## Maintaining this study
 
 This repository is an independent study. Read [README.md](README.md), [HANDOFF.md](HANDOFF.md) and [RESEARCH.md](RESEARCH.md) first. Keep code, data derivatives, tests, research notes and build configuration here. Use project-relative paths. No parent workspace, sibling project, local agent profile or private input may be required for testing or running the application.

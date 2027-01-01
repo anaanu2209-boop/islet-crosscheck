@@ -2,4 +2,6 @@ When the user's entire chat message is `setup` (ignoring case and surrounding wh
 
 Use the user's local checkout and Docker only when available and permitted. In a remote or read-only session, explain the research, give the local commands and label any unverified results as expected.
 
+For `router on` or `router off`, follow the optional model and effort routing instructions in `AGENTS.md` for this chat. Use the linked skill as Markdown if necessary.
+
 For the standalone message `resume`, follow the separate research handoff instructions in `AGENTS.md`.
