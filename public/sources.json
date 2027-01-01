@@ -1,0 +1,93 @@
+[
+  [
+    "Cohort",
+    "GEO · GSE200044",
+    "Human islet multiome series",
+    "The public summary gives 85,266 cells and 20 donors. Verify the exact inclusion set before comparing studies.",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200044"
+  ],
+  [
+    "Biology",
+    "Wang et al. · Nature Genetics, 2023",
+    "Genetics, multiomics and beta-cell dysfunction",
+    "Context for the biological question. This RNA-only audit cannot reproduce regulatory or genetic conclusions.",
+    "https://www.nature.com/articles/s41588-023-01397-9"
+  ],
+  [
+    "Design",
+    "Squair et al. · Nature Communications, 2021",
+    "Confronting false discoveries in single-cell differential expression",
+    "Compare approaches that preserve biological replication. A large cell count does not rescue a small donor count.",
+    "https://www.nature.com/articles/s41467-021-25960-2"
+  ],
+  [
+    "Counterpoint",
+    "Zimmerman et al. · Nature Communications, 2021",
+    "A practical solution to pseudoreplication bias in single-cell studies",
+    "Mixed models can exploit cell information that pooling loses. Method choice deserves a benchmark.",
+    "https://www.nature.com/articles/s41467-021-21038-1"
+  ],
+  [
+    "Sensitivity",
+    "Shiffman, Giordano & Broderick · Preprint, 2023",
+    "Could dropping a few cells change the takeaways from differential expression?",
+    "Related sensitivity work covers differential expression. Here the deletion unit is a whole donor and the score definition stays fixed.",
+    "https://arxiv.org/abs/2312.06159"
+  ],
+  [
+    "Inference",
+    "Chung & Romano · 2013",
+    "Exact and asymptotically robust permutation tests",
+    "An unstudentized permutation test needs an exchangeable null for exactness. Unequal variances can matter.",
+    "https://arxiv.org/abs/1304.5939"
+  ],
+  [
+    "Multiplicity",
+    "Benjamini & Hochberg · 1995",
+    "Controlling the false discovery rate",
+    "Defines the step-up procedure. A family chosen after seeing results weakens a confirmatory interpretation.",
+    "https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/j.2517-6161.1995.tb02031.x"
+  ],
+  [
+    "Dependence",
+    "Benjamini & Yekutieli · 2001",
+    "False discovery rate control under dependency",
+    "Motivates the more conservative harmonic penalty for arbitrary dependence among valid tests.",
+    "https://www.jstor.org/stable/2674075"
+  ],
+  [
+    "Software",
+    "Muzellec et al. · Bioinformatics, 2023",
+    "PyDESeq2 for bulk RNA-seq",
+    "Negative binomial modelling in Python. Track the version, model and per-gene decisions.",
+    "https://pubmed.ncbi.nlm.nih.gov/37669147/"
+  ],
+  [
+    "Implementation",
+    "PyDESeq2 · API",
+    "DeseqStats and its filter switches",
+    "Check cooks_filter, independent_filter and alpha. The executable analysis pins version 0.5.3.",
+    "https://pydeseq2.readthedocs.io/en/stable/generated/pydeseq2.ds.DeseqStats.html"
+  ],
+  [
+    "Interpretation",
+    "Bioconductor · DESeq2 vignette",
+    "Outliers, independent filtering and missing test results",
+    "Provides the conceptual distinctions. Use the actual Python refit to count affected tests.",
+    "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html"
+  ],
+  [
+    "Comparator",
+    "Bioconductor · muscat",
+    "Differential state analysis",
+    "A multi-sample framework for a future comparison across cell types and methods.",
+    "https://bioconductor.org/packages/release/bioc/vignettes/muscat/inst/doc/analysis.html"
+  ],
+  [
+    "Comparator",
+    "dreamlet · Reference",
+    "Differential expression for each assay",
+    "Consider a precision-weighted alternative for varying cell counts and repeated measures.",
+    "https://diseaseneurogenomics.github.io/dreamlet/reference/dreamlet.html"
+  ]
+]

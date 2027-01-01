@@ -1,0 +1,14 @@
+name: Verify standalone build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/context.py
+      - run: python3 -m unittest -v
+      - run: python3 tools/setup.py
+      - if: always()
+        run: docker compose down

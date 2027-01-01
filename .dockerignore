@@ -1,0 +1,13 @@
+*
+!requirements.txt
+!server.py
+!lab.py
+!test_project.py
+!data/
+!data/evidence.json
+!data/README.md
+!public/
+!public/index.html
+!public/style.css
+!public/app.js
+!public/sources.json

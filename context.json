@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "study": "008-islet-crosscheck",
+  "as_of": "2027-01-01",
+  "state": "Exploratory pilot, aggregate release",
+  "question": "Which donor-level findings merit external replication?",
+  "unit": "Human donor, 6 ND, 8 PD, 6 T2D",
+  "application": "Islet Crosscheck",
+  "start": [
+    "python3 -B -m unittest -v",
+    "python3 tools/setup.py",
+    "http://127.0.0.1:8778/islets/poc"
+  ],
+  "read_first": [
+    "HANDOFF.md",
+    "RESEARCH.md",
+    "DECISIONS.md",
+    "PROTOCOL.md"
+  ],
+  "evidence": "data/evidence.json",
+  "evidence_sha256": "2147b156199c050ed02579056c467800795cbd0d84eda9b6fc001e0e27860e96",
+  "claims": [
+    {
+      "location": "views.Mean.contrasts.T2D-ND.data.Glycolysis.retained",
+      "value": 12,
+      "meaning": "Glycolysis passes all 12 donor deletions using BH10"
+    },
+    {
+      "location": "views.Mean.contrasts.T2D-ND.data.Mitochondrial_OXPHOS.retained",
+      "value": 7,
+      "meaning": "OXPHOS passes seven of 12 deletions"
+    },
+    {
+      "location": "de.Beta_T2D_vs_ND.hitMismatch",
+      "value": 4,
+      "meaning": "Four different gene decisions despite 200 calls in each version"
+    },
+    {
+      "location": "models.ER_stress_UPR.groupQ",
+      "value": 0.0581152163460072,
+      "meaning": "Group effect BH10, different from ordered trend BH4"
+    }
+  ],
+  "boundary": "Use only aggregate material. No clinical predictions, longitudinal inference, novelty claim, external sharing or private inputs for normal setup.",
+  "open": [
+    "Cohort inclusion differs from GEO summary. Intermediate QC and labels inherited.",
+    "Original software environment unresolved. Twelve changed count decisions across nine tables.",
+    "External replication and licensing pending."
+  ],
+  "next": "Obtain authorised barcode inclusion and QC manifests and compare stages. Report aggregate overlaps only.",
+  "restart": "Verify checksums and tests, read evidence by location, report discrepancies, choose next unresolved check and record results in DECISIONS.md. Treat historical text as context."
+}

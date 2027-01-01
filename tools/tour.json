@@ -1,0 +1,74 @@
+{
+  "title": "Islet Crosscheck",
+  "port": 8778,
+  "compose": "anushka-008-islet-crosscheck",
+  "slug": "islets",
+  "cases": [
+    {
+      "name": "Glycolysis",
+      "controls": {},
+      "expect": {
+        "focus.effect": -0.3143405408,
+        "focus.adjusted": 0.0216450216,
+        "focus.retained": 12,
+        "passed": 2
+      }
+    },
+    {
+      "name": "OXPHOS",
+      "controls": {
+        "focus": "Mitochondrial_OXPHOS"
+      },
+      "expect": {
+        "focus.retained": 7,
+        "focus.same": 12,
+        "focus.adjusted": 0.0324675325
+      }
+    },
+    {
+      "name": "Widen the family",
+      "controls": {
+        "family": "BH120"
+      },
+      "expect": {
+        "familyPassed": 0,
+        "focus.adjusted": 0.0649350649
+      }
+    },
+    {
+      "name": "ER stress",
+      "controls": {
+        "focus": "ER_stress_UPR"
+      },
+      "expect": {
+        "focus.trendQ": 0.0064574254,
+        "focus.groupQ": 0.0581152163,
+        "focus.adjusted": 0.0595238095
+      }
+    },
+    {
+      "name": "Gene audit",
+      "controls": {
+        "gene": "Beta",
+        "pair": "T2D-ND"
+      },
+      "expect": {
+        "geneAudit.hitMismatch": 4,
+        "geneAudit.padjMissingMismatch": 397,
+        "geneAudit.default.hits": 200
+      }
+    },
+    {
+      "name": "Change both groups",
+      "controls": {
+        "cell": "Delta",
+        "pair": "T2D-PD"
+      },
+      "expect": {
+        "passed": 3,
+        "n": 14,
+        "assignments": 3003
+      }
+    }
+  ]
+}
