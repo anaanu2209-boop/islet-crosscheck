@@ -8,7 +8,15 @@
 
 Human pancreatic islets · 20 donors · 60 profiles · 10 gene programmes
 
-## Start here
+## Start with Codex
+
+1. [Clone or extract this project](#get-the-files). In Codex, open the folder containing [AGENTS.md](AGENTS.md) and `compose.yaml`, then start a new session.
+2. In the Codex chat box, send **`setup`** as your entire message.
+3. If prompted, [install Docker](#install-docker) or start it, then reply **Docker is ready** in the same session.
+
+Codex explains the research, starts and tests the app, then gives you a local link and walks you through which gene programmes hold up when one donor is left out. [Preview the walkthrough](SETUP.md). In a later session, send **`resume`** to review the research handoff.
+
+## Manual quick start
 
 Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. The snapshot contains aggregate results only. Private donor files stay outside this project.
 
@@ -260,8 +268,6 @@ These shortcuts preserve the manual workflow. The helper uses a local Docker ins
 | Test application logic and documentation without Docker | `python3 -B -m unittest -v` |
 
 The [scenario file](tools/tour.json) gives each set of controls and the exact expected fields. Check the [numerical tests](test_project.py) for additional cases. Run `python3 tools/context.py` to verify the saved file hashes and key claims from [context.json](context.json). For an optional browser check install Playwright Core 1.60.0 outside this checkout, set `NODE_PATH` to its `node_modules` directory, and use `node tools/browser.cjs 8778` with Chrome and the running service.
-
-If you use Codex, open this folder and send **`setup`** as a message. Send **`resume`** to review the verified research handoff. The [guided setup](SETUP.md) and [agent instructions](AGENTS.md) remain available. These prompts are not shell commands.
 
 ## Reproduce the analysis
 

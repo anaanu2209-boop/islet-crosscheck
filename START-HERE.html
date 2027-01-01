@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="readme-sha256" content="a6b0ab01aa6991de78cede128d1dd136e7ea54481631bdb0a6d9727990bb99e7">
+<meta name="readme-sha256" content="9008f4d11cdc7d04cf7e8c3110bcb860f2ee2e848d658d69e91d294be56c7579">
 <meta name="referrer" content="no-referrer">
 <title>Islet Crosscheck · Reader’s guide</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:1.5rem}
@@ -39,28 +39,36 @@ h1,h2,h3{break-after:avoid}pre,tr,figure,img{break-inside:avoid}pre{background:w
 </style></head>
 <body id="top"><div class="wrap">
 <aside><div class="label">Contents</div><strong>Islet Crosscheck</strong>
-<nav aria-label="Contents"><a href="#start-here"><span>01</span>Start here</a>
-<a href="#get-the-files"><span>02</span>Get the files</a>
-<a href="#install-docker"><span>03</span>Install Docker</a>
-<a href="#start-the-app"><span>04</span>Start the app</a>
-<a href="#follow-the-experiment"><span>05</span>Follow the experiment</a>
-<a href="#stop-and-restart"><span>06</span>Stop and restart</a>
-<a href="#use-another-port"><span>07</span>Use another port</a>
-<a href="#run-with-python-alone"><span>08</span>Run with Python alone</a>
-<a href="#troubleshooting"><span>09</span>Troubleshooting</a>
-<a href="#how-the-research-works"><span>10</span>How the research works</a>
-<a href="#what-would-change-the-conclusion"><span>11</span>What would change the conclusion?</a>
-<a href="#research-and-references"><span>12</span>Research and references</a>
-<a href="#optional-automated-checks"><span>13</span>Optional automated checks</a>
-<a href="#reproduce-the-analysis"><span>14</span>Reproduce the analysis</a>
-<a href="#pass-the-study-on"><span>15</span>Pass the study on</a></nav></aside>
+<nav aria-label="Contents"><a href="#start-with-codex"><span>01</span>Start with Codex</a>
+<a href="#manual-quick-start"><span>02</span>Manual quick start</a>
+<a href="#get-the-files"><span>03</span>Get the files</a>
+<a href="#install-docker"><span>04</span>Install Docker</a>
+<a href="#start-the-app"><span>05</span>Start the app</a>
+<a href="#follow-the-experiment"><span>06</span>Follow the experiment</a>
+<a href="#stop-and-restart"><span>07</span>Stop and restart</a>
+<a href="#use-another-port"><span>08</span>Use another port</a>
+<a href="#run-with-python-alone"><span>09</span>Run with Python alone</a>
+<a href="#troubleshooting"><span>10</span>Troubleshooting</a>
+<a href="#how-the-research-works"><span>11</span>How the research works</a>
+<a href="#what-would-change-the-conclusion"><span>12</span>What would change the conclusion?</a>
+<a href="#research-and-references"><span>13</span>Research and references</a>
+<a href="#optional-automated-checks"><span>14</span>Optional automated checks</a>
+<a href="#reproduce-the-analysis"><span>15</span>Reproduce the analysis</a>
+<a href="#pass-the-study-on"><span>16</span>Pass the study on</a></nav></aside>
 <main><div class="label">Manual setup &amp; research guide</div>
 <h1 id="islet-crosscheck">Islet Crosscheck</h1>
 <p><strong>Which finding would you spend a year trying to replicate?</strong> In this pilot, both glycolysis and oxidative phosphorylation (OXPHOS) clear the same statistical cutoff. Remove one person at a time and only glycolysis clears it every time. Broaden the search and neither clears it. The app lets you see how all three statements can be true.</p>
 <p><strong>Try this first.</strong> Compare glycolysis with oxidative phosphorylation, then change the number of tests being corrected together.</p>
 <p><strong>008 · gene-expression · Exploratory pilot</strong></p>
 <p>Human pancreatic islets · 20 donors · 60 profiles · 10 gene programmes</p>
-<h2 id="start-here">Start here</h2>
+<h2 id="start-with-codex">Start with Codex</h2>
+<ol type="1">
+<li><a href="#get-the-files">Clone or extract this project</a>. In Codex, open the folder containing <a href="AGENTS.md">AGENTS.md</a> and <code>compose.yaml</code>, then start a new session.</li>
+<li>In the Codex chat box, send <strong><code>setup</code></strong> as your entire message.</li>
+<li>If prompted, <a href="#install-docker">install Docker</a> or start it, then reply <strong>Docker is ready</strong> in the same session.</li>
+</ol>
+<p>Codex explains the research, starts and tests the app, then gives you a local link and walks you through which gene programmes hold up when one donor is left out. <a href="SETUP.md">Preview the walkthrough</a>. In a later session, send <strong><code>resume</code></strong> to review the research handoff.</p>
+<h2 id="manual-quick-start">Manual quick start</h2>
 <p>Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. The snapshot contains aggregate results only. Private donor files stay outside this project.</p>
 <table>
 <thead>
@@ -320,7 +328,6 @@ py -3.12 -B -c &quot;from wsgiref.simple_server import make_server; from server 
 </tbody>
 </table>
 <p>The <a href="tools/tour.json">scenario file</a> gives each set of controls and the exact expected fields. Check the <a href="test_project.py">numerical tests</a> for additional cases. Run <code>python3 tools/context.py</code> to verify the saved file hashes and key claims from <a href="context.json">context.json</a>. For an optional browser check install Playwright Core 1.60.0 outside this checkout, set <code>NODE_PATH</code> to its <code>node_modules</code> directory, and use <code>node tools/browser.cjs 8778</code> with Chrome and the running service.</p>
-<p>If you use Codex, open this folder and send <strong><code>setup</code></strong> as a message. Send <strong><code>resume</code></strong> to review the verified research handoff. The <a href="SETUP.md">guided setup</a> and <a href="AGENTS.md">agent instructions</a> remain available. These prompts are not shell commands.</p>
 <h2 id="reproduce-the-analysis">Reproduce the analysis</h2>
 <p>The main walkthrough uses the supplied data and results. For a new analysis, first make a separate copy and save the original data and outputs. Processing scripts may overwrite derived files. Record versions, input hashes, settings, seeds, observed differences and failures before adopting any new result.</p>
 <p>The <a href="analysis/README.md">authorised analysis instructions</a> cover the scientific environment, source checks, permutation analysis, filter refits and snapshot comparison. Full regeneration requires access to the original private inputs, including derived files. Keep them outside the repository.</p>
